@@ -1,0 +1,501 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--dog-canvas);
+  --color-canvas-elevated: var(--dog-canvas-elevated);
+  --color-surface: var(--dog-surface);
+  --color-surface-hover: var(--dog-surface-hover);
+  --color-surface-strong: var(--dog-surface-strong);
+  --color-border-subtle: var(--dog-border-subtle);
+  --color-border-strong: var(--dog-border-strong);
+  --color-ink: var(--dog-ink);
+  --color-ink-secondary: var(--dog-ink-secondary);
+  --color-ink-muted: var(--dog-ink-muted);
+  --color-ink-inverse: var(--dog-ink-inverse);
+  --color-accent: var(--dog-accent);
+  --color-accent-ink: var(--dog-accent-ink);
+  --color-danger: var(--dog-danger);
+  --color-danger-soft: var(--dog-danger-soft);
+}
+
+:root {
+  color-scheme: light;
+  --dog-canvas: #f4f4f5;
+  --dog-canvas-elevated: #fafafa;
+  --dog-surface: #ececef;
+  --dog-surface-hover: #e4e4e8;
+  --dog-surface-strong: #dedee3;
+  --dog-border-subtle: rgba(24, 24, 27, 0.085);
+  --dog-border-strong: rgba(24, 24, 27, 0.16);
+  --dog-ink: #111113;
+  --dog-ink-secondary: #3f3f46;
+  --dog-ink-muted: #6e6e77;
+  --dog-ink-inverse: #fafafa;
+  --dog-accent: #18181b;
+  --dog-accent-ink: #f8f8f9;
+  --dog-danger: #991b1b;
+  --dog-danger-soft: rgba(153, 27, 27, 0.08);
+  --dog-code-bg: #141416;
+  --dog-code-header: #1b1b1f;
+  --dog-code-ink: #e4e4e7;
+  --dog-grid-line: rgba(24, 24, 27, 0.035);
+  --dog-spotlight: rgba(24, 24, 27, 0.055);
+  --dog-shadow-panel: 0 18px 48px -20px rgba(0, 0, 0, 0.14);
+}
+
+.dark {
+  color-scheme: dark;
+  --dog-canvas: #0b0b0d;
+  --dog-canvas-elevated: #111113;
+  --dog-surface: #17171a;
+  --dog-surface-hover: #1f1f24;
+  --dog-surface-strong: #242429;
+  --dog-border-subtle: rgba(255, 255, 255, 0.08);
+  --dog-border-strong: rgba(255, 255, 255, 0.14);
+  --dog-ink: #f4f4f6;
+  --dog-ink-secondary: #c4c4cc;
+  --dog-ink-muted: #8a8a93;
+  --dog-ink-inverse: #0b0b0d;
+  --dog-accent: #f4f4f6;
+  --dog-accent-ink: #0b0b0d;
+  --dog-danger: #e57373;
+  --dog-danger-soft: rgba(229, 115, 115, 0.09);
+  --dog-code-bg: #121215;
+  --dog-code-header: #19191d;
+  --dog-code-ink: #e7e7ec;
+  --dog-grid-line: rgba(244, 244, 245, 0.02);
+  --dog-spotlight: rgba(255, 255, 255, 0.04);
+  --dog-shadow-panel: 0 24px 64px -20px rgba(0, 0, 0, 0.7);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--dog-canvas);
+  color: var(--dog-ink);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+/* Subtle architectural drafting grid backdrop */
+.dog-grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--dog-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dog-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle metallic grain sheen for intro wordmark */
+.dog-metallic-text {
+  background: linear-gradient(
+    115deg,
+    #f5f5f7 15%,
+    #9ca0a8 38%,
+    #ffffff 50%,
+    #7e828b 68%,
+    #ececef 90%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dog-sheen 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes dog-sheen {
+  0% {
+    background-position: 110% 0;
+  }
+  50% {
+    background-position: -10% 0;
+  }
+  100% {
+    background-position: 110% 0;
+  }
+}
+
+/* Kinetic harmonic scanning line while DOG AI processes first token */
+.dog-processing-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.dog-processing-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--dog-ink) 50%,
+    transparent 100%
+  );
+  opacity: 0.7;
+  transform: translateX(-100%);
+  animation: dog-beam 1.35s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes dog-beam {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Dispatch shockwave ring when user sends a message */
+@keyframes dog-dispatch-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+.dog-dispatch-ripple {
+  animation: dog-dispatch-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Refined streaming caret */
+.dog-stream-caret {
+  display: inline-block;
+  width: 6px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  border-radius: 1px;
+  background-color: var(--dog-ink);
+  animation: dog-caret 0.85s steps(2, start) infinite;
+}
+
+@keyframes dog-caret {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+/* Custom sleek scrollbars */
+.dog-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dog-border-strong) transparent;
+}
+
+.dog-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dog-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dog-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--dog-border-strong);
+  border-radius: 9999px;
+}
+
+.dog-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dog-ink-muted);
+}
+
+/* Cursor-responsive spotlight surface */
+.dog-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.dog-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--dog-spotlight),
+    transparent 70%
+  );
+}
+
+.dog-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Monochrome-graphite highlight.js syntax theme */
+.dog-prose pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--dog-code-ink);
+  font-family: var(--font-mono);
+  font-size: 0.835rem;
+  line-height: 1.65;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6b707c;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst,
+.hljs-built_in {
+  color: #f4f4f6;
+  font-weight: 500;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp,
+.hljs-template-variable,
+.hljs-variable.language_ {
+  color: #b4bac6;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-function .hljs-title,
+.hljs-title.class_ {
+  color: #e2e4ea;
+  font-weight: 600;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta {
+  color: #9da3af;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-params,
+.hljs-type {
+  color: #cfd3db;
+}
+
+.hljs-addition {
+  color: #d4d8df;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hljs-deletion {
+  color: #9e8a8a;
+  background-color: rgba(229, 115, 115, 0.09);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
+}
+
+/* Markdown typography discipline */
+.dog-prose {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--dog-ink);
+  overflow-wrap: anywhere;
+}
+
+.dog-prose > *:first-child {
+  margin-top: 0;
+}
+
+.dog-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.dog-prose p {
+  margin: 0.72em 0;
+}
+
+.dog-prose h1,
+.dog-prose h2,
+.dog-prose h3,
+.dog-prose h4 {
+  font-family: var(--font-display);
+  color: var(--dog-ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  margin: 1.25em 0 0.5em;
+}
+
+.dog-prose h1 {
+  font-size: 1.4rem;
+}
+
+.dog-prose h2 {
+  font-size: 1.2rem;
+}
+
+.dog-prose h3 {
+  font-size: 1.05rem;
+}
+
+.dog-prose ul,
+.dog-prose ol {
+  margin: 0.65em 0;
+  padding-left: 1.4em;
+}
+
+.dog-prose ul {
+  list-style-type: disc;
+}
+
+.dog-prose ol {
+  list-style-type: decimal;
+}
+
+.dog-prose li {
+  margin: 0.3em 0;
+}
+
+.dog-prose li::marker {
+  color: var(--dog-ink-muted);
+}
+
+.dog-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.7em 1em;
+  border: 1px solid var(--dog-border-subtle);
+  background: var(--dog-surface);
+  border-radius: 10px;
+  color: var(--dog-ink-secondary);
+}
+
+.dog-prose hr {
+  border: 0;
+  border-top: 1px solid var(--dog-border-subtle);
+  margin: 1.4em 0;
+}
+
+.dog-prose a {
+  color: var(--dog-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--dog-border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.dog-prose a:hover {
+  text-decoration-color: var(--dog-ink);
+}
+
+.dog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.875rem;
+}
+
+.dog-prose th,
+.dog-prose td {
+  border: 1px solid var(--dog-border-subtle);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.dog-prose th {
+  background: var(--dog-surface);
+  font-weight: 600;
+  color: var(--dog-ink);
+}
+
+.dog-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  background: var(--dog-surface-hover);
+  border: 1px solid var(--dog-border-subtle);
+  color: var(--dog-ink);
+}
+
+/* Range input monochrome polish */
+input[type="range"].dog-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--dog-border-strong);
+  outline: none;
+}
+
+input[type="range"].dog-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--dog-accent);
+  border: 2px solid var(--dog-canvas-elevated);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].dog-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].dog-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--dog-accent);
+  border: 2px solid var(--dog-canvas-elevated);
+  cursor: pointer;
+}
+
+/* Reduced motion global respect */
+@media (prefers-reduced-motion: reduce) {
+  .dog-metallic-text,
+  .dog-processing-beam::after,
+  .dog-stream-caret,
+  .dog-dispatch-ripple {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.dog-reduced-motion .dog-metallic-text,
+.dog-reduced-motion .dog-processing-beam::after,
+.dog-reduced-motion .dog-stream-caret,
+.dog-reduced-motion .dog-dispatch-ripple {
+  animation: none !important;
+}
